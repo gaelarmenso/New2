@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИДЕТИ - Развитие детей в технологиях</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #2d1b69, #1a0c3d, #0f051f);
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Header with 3D Logo */
+    .header {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .logo-3d {
+        font-size: 8rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        background: linear-gradient(45deg, #ffd700, #ffed4e, #ffc107, #b8860b);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 
+            0 0 20px rgba(255, 215, 0, 0.5),
+            0 0 40px rgba(255, 215, 0, 0.3),
+            0 0 60px rgba(255, 215, 0, 0.1);
+        transform: perspective(500px) rotateX(15deg) rotateY(-5deg);
+        animation: logoGlow 3s ease-in-out infinite alternate, logoFloat 6s ease-in-out infinite;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .logo-3d:hover {
+        transform: perspective(500px) rotateX(10deg) rotateY(5deg) scale(1.05);
+        text-shadow: 
+            0 0 30px rgba(255, 215, 0, 0.8),
+            0 0 60px rgba(255, 215, 0, 0.5),
+            0 0 90px rgba(255, 215, 0, 0.3);
+    }
+
+    @keyframes logoGlow {
+        0% { filter: brightness(1); }
+        100% { filter: brightness(1.2); }
+    }
+
+    @keyframes logoFloat {
+        0%, 100% { transform: perspective(500px) rotateX(15deg) rotateY(-5deg) translateY(0px); }
+        50% { transform: perspective(500px) rotateX(15deg) rotateY(-5deg) translateY(-10px); }
+    }
+
+    /* Content Section */
+    .content {
+        padding: 100px 0;
+        position: relative;
+    }
+
+    .content-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        align-items: center;
+    }
+
+    .photo-block {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 4/3;
+        background: linear-gradient(135deg, #3d2a7a, #2d1b69);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 
+            0 15px 35px rgba(0, 0, 0, 0.3),
+            0 0 0 1px rgba(255, 215, 0, 0.1);
+        transition: all 0.4s ease;
+        cursor: pointer;
+    }
+
+    .photo-block:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 
+            0 25px 45px rgba(0, 0, 0, 0.4),
+            0 0 0 2px rgba(255, 215, 0, 0.3),
+            0 0 30px rgba(255, 215, 0, 0.2);
+    }
+
+    .photo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+        transition: all 0.4s ease;
+        display: block;
+    }
+
+    .photo-block:hover .photo-img {
+        filter: brightness(1.1) contrast(1.1);
+    }
+
+    .photo-placeholder {
+        width: 80%;
+        height: 80%;
+        background: linear-gradient(135deg, #4a3885, #6b4fa8);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.7);
+        border: 2px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .text-block {
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 215, 0, 0.1);
+        position: relative;
+        transition: all 0.4s ease;
+    }
+
+    .text-block:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 215, 0, 0.3);
+        transform: translateY(-5px);
+    }
+
+    .text-block::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ffd700, #ffed4e);
+        border-radius: 20px 20px 0 0;
+    }
+
+    .text-block h3 {
+        color: #ffd700;
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+        font-weight: 700;
+    }
+
+    .text-block p {
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.95rem;
+    }
+
+    /* Contact Section */
+    .contact {
+        padding: 100px 0;
+        background: linear-gradient(135deg, rgba(45, 27, 105, 0.8), rgba(26, 12, 61, 0.9));
+        backdrop-filter: blur(20px);
+        margin-top: 50px;
+    }
+
+    .contact-content {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .contact h2 {
+        font-size: 3rem;
+        margin-bottom: 40px;
+        background: linear-gradient(45deg, #ffd700, #ffed4e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 800;
+    }
+
+    .telegram-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        color: #1a0c3d;
+        padding: 18px 40px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 30px 0;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .telegram-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .telegram-btn:hover::before {
+        left: 100%;
+    }
+
+    .telegram-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+    }
+
+    .contact-info {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .contact-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px 30px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 215, 0, 0.4);
+        transform: translateY(-5px);
+    }
+
+    .contact-item strong {
+        color: #ffd700;
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+    }
+
+    /* Admin Panel Styles */
+    .admin-panel {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: rgba(45, 27, 105, 0.95);
+        border: 2px solid rgba(255, 215, 0, 0.3);
+        border-radius: 15px;
+        padding: 20px;
+        max-width: 400px;
+        max-height: 80vh;
+        overflow-y: auto;
+        backdrop-filter: blur(20px);
+        z-index: 1000;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        padding-bottom: 10px;
+    }
+
+    .admin-header h3 {
+        color: #ffd700;
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    .admin-toggle {
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        color: #1a0c3d;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+
+    .admin-toggle:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .admin-content {
+        display: none;
+    }
+
+    .admin-section {
+        margin-bottom: 25px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .admin-section h4 {
+        color: #ffd700;
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+    }
+
+    .photo-item, .text-item {
+        margin-bottom: 15px;
+    }
+
+    .photo-item label, .text-item label {
+        display: block;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 5px;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .photo-item input, .text-item input, .text-item textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+    }
+
+    .photo-item input[type="file"] {
+        padding: 5px;
+        font-size: 0.8rem;
+    }
+
+    .text-item textarea {
+        height: 60px;
+        resize: vertical;
+    }
+
+    .admin-btn {
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        color: #1a0c3d;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 25px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 1rem;
+        width: 100%;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .admin-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .stat-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    .stat-label {
+        display: block;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 5px;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffd700;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .logo-3d {
+            font-size: 4rem;
+        }
+
+        .content-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+        }
+
+        .contact-info {
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-panel {
+            position: relative;
+            top: 0;
+            right: 0;
+            margin: 20px;
+            max-width: none;
+            width: calc(100% - 40px);
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .logo-3d {
+            font-size: 3rem;
+            letter-spacing: 0.1em;
+        }
+
+        .text-block {
+            padding: 20px;
+        }
+    }
+
+    /* Animations */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Scroll animations */
+    .content-grid > * {
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .content-grid > *:nth-child(1) { animation-delay: 0.1s; }
+    .content-grid > *:nth-child(2) { animation-delay: 0.2s; }
+    .content-grid > *:nth-child(3) { animation-delay: 0.3s; }
+    .content-grid > *:nth-child(4) { animation-delay: 0.4s; }
+    .content-grid > *:nth-child(5) { animation-delay: 0.5s; }
+    .content-grid > *:nth-child(6) { animation-delay: 0.6s; }
+    .content-grid > *:nth-child(7) { animation-delay: 0.7s; }
+    .content-grid > *:nth-child(8) { animation-delay: 0.8s; }
+
+    /* Loading state */
+    .loading {
+        opacity: 0.5;
+        filter: blur(1px);
+    }
+
+    /* Notification styles */
+    .notification {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 25px;
+        border-radius: 25px;
+        z-index: 10000;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        animation: slideInDown 0.5s ease;
+    }
+
+    .notification.success {
+        background: linear-gradient(135deg, #28a745, #34ce57);
+        color: white;
+    }
+
+    .notification.error {
+        background: linear-gradient(135deg, #dc3545, #e74c3c);
+        color: white;
+    }
+
+    @keyframes slideInDown {
+        from { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+        to { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideOutUp {
+        from { transform: translateX(-50%) translateY(0); opacity: 1; }
+        to { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Header with 3D Logo -->
+    <section class="header">
+        <div class="container">
+            <h1 class="logo-3d">ИИДЕТИ</h1>
+        </div>
+    </section>
+
+```
+<!-- Main Content -->
+<section class="content">
+    <div class="container">
+        <div class="content-grid">
+            <!-- Photo 1 -->
+            <div class="photo-block">
+                <img src="https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=800&h=600&fit=crop&crop=center" alt="Ребенок за компьютером" class="photo-img" id="img1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    👦💻<br>Ребенок за компьютером
+                </div>
+            </div>
+
+            <!-- Text Block 1 -->
+            <div class="text-block">
+                <h3 id="title1">Программирование</h3>
+                <p id="desc1">Обучаем детей основам программирования через игры и интерактивные проекты. Развиваем логическое мышление и творческий подход к решению задач.</p>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="photo-block">
+                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop&crop=center" alt="Девочка изучает код" class="photo-img" id="img2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    👧💻<br>Девочка изучает код
+                </div>
+            </div>
+
+            <!-- Text Block 2 -->
+            <div class="text-block">
+                <h3 id="title2">Робототехника</h3>
+                <p id="desc2">Создание и программирование роботов помогает детям понять принципы работы технологий и развивает инженерное мышление.</p>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="photo-block">
+                <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=800&h=600&fit=crop&crop=center" alt="Мальчик с роботом" class="photo-img" id="img3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    👦🤖<br>Мальчик с роботом
+                </div>
+            </div>
+
+            <!-- Text Block 3 -->
+            <div class="text-block">
+                <h3 id="title3">3D-моделирование</h3>
+                <p id="desc3">Дети учатся создавать трехмерные модели, развивая пространственное мышление и знакомясь с современными технологиями дизайна.</p>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="photo-block">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop&crop=center" alt="Девочка создает дизайн" class="photo-img" id="img4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="photo-placeholder" style="display:none;">
+                    👧🎨<br>Девочка создает дизайн
+                </div>
+            </div>
+
+            <!-- Text Block 4 -->
+            <div class="text-block">
+                <h3 id="title4">Цифровое творчество</h3>
+                <p id="desc4">Объединяем технологии и искусство, обучая детей создавать цифровые произведения и развивая их креативные способности.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact">
+    <div class="container">
+        <div class="contact-content">
+            <h2>Свяжитесь с нами</h2>
+            
+            <a href="https://t.me/+YoT2u1AReTM2NjU6" class="telegram-btn" id="telegramBtn">
+                📱 Telegram-канал
+            </a>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>📞 Телефон:</strong>
+                    +380(0933867658)
+                </div>
+                <div class="contact-item">
+                    <strong>📧 Email:</strong>
+                    raisplugg@gmail.com
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Admin Panel -->
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-header">
+        <h3>🔧 Админ-панель</h3>
+        <button id="toggleAdmin" class="admin-toggle">Показать</button>
+    </div>
+    <div id="adminContent" class="admin-content">
+        <div class="admin-section">
+            <h4>📸 Управление фотографиями</h4>
+            <div class="photo-management">
+                <div class="photo-item">
+                    <label>Фото 1 (Программирование):</label>
+                    <input type="text" id="photo1" placeholder="URL изображения" value="https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=800&h=600&fit=crop&crop=center">
+                    <input type="file" id="file1" accept="image/*">
+                </div>
+                <div class="photo-item">
+                    <label>Фото 2 (Робототехника):</label>
+                    <input type="text" id="photo2" placeholder="URL изображения" value="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop&crop=center">
+                    <input type="file" id="file2" accept="image/*">
+                </div>
+                <div class="photo-item">
+                    <label>Фото 3 (3D-моделирование):</label>
+                    <input type="text" id="photo3" placeholder="URL изображения" value="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=800&h=600&fit=crop&crop=center">
+                    <input type="file" id="file3" accept="image/*">
+                </div>
+                <div class="photo-item">
+                    <label>Фото 4 (Цифровое творчество):</label>
+                    <input type="text" id="photo4" placeholder="URL изображения" value="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop&crop=center">
+                    <input type="file" id="file4" accept="image/*">
+                </div>
+            </div>
+            <button id="updatePhotos" class="admin-btn">🔄 Обновить фотографии</button>
+        </div>
+        
+        <div class="admin-section">
+            <h4>📝 Управление контентом</h4>
+            <div class="content-management">
+                <div class="text-item">
+                    <label>Заголовок 1:</label>
+                    <input type="text" id="editTitle1" value="Программирование">
+                    <label>Описание 1:</label>
+                    <textarea id="editDesc1">Обучаем детей основам программирования через игры и интерактивные проекты. Развиваем логическое мышление и творческий подход к решению задач.</textarea>
+                </div>
+                <div class="text-item">
+                    <label>Заголовок 2:</label>
+                    <input type="text" id="editTitle2" value="Робототехника">
+                    <label>Описание 2:</label>
+                    <textarea id="editDesc2">Создание и программирование роботов помогает детям понять принципы работы технологий и развивает инженерное мышление.</textarea>
+                </div>
+            </div>
+            <button id="updateContent" class="admin-btn">💾 Сохранить изменения</button>
+        </div>
+
+        <div class="admin-section">
+            <h4>📊 Статистика</h4>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Посещений:</span>
+                    <span class="stat-value" id="visitCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Кликов по Telegram:</span>
+                    <span class="stat-value" id="telegramClicks">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Global variables
+    let siteStats = {
+        visitCount: 0,
+        telegramClicks: 0
+    };
+
+    // Initialize the site
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Site loaded successfully!');
+        
+        // Initialize stats
+        initializeStats();
+        
+        // Setup admin panel
+        setupAdminPanel();
+        
+        // Setup interactions
+        setupInteractions();
+        
+        // Load saved data
+        loadSavedData();
+    });
+
+    function initializeStats() {
+        try {
+            // Update visit counter
+            const stored = localStorage.getItem('visitCount');
+            siteStats.visitCount = stored ? parseInt(stored) : 0;
+            siteStats.visitCount++;
+            localStorage.setItem('visitCount', siteStats.visitCount.toString());
+            
+            // Load telegram clicks
+            const telegramStored = localStorage.getItem('telegramClicks');
+            siteStats.telegramClicks = telegramStored ? parseInt(telegramStored) : 0;
+            
+            updateStatsDisplay();
+        } catch (e) {
+            console.warn('localStorage not available:', e);
+            siteStats.visitCount = 1;
+        }
+    }
+
+    function setupAdminPanel() {
+        const toggleBtn = document.getElementById('toggleAdmin');
+        const adminContent = document.getElementById('adminContent');
+        
+        if (!toggleBtn || !adminContent) {
+            console.error('Admin panel elements not found');
+            return;
+        }
+
+        // Toggle admin panel
+        toggleBtn.addEventListener('click', function() {
+            const isVisible = adminContent.style.display === 'block';
+            
+            if (isVisible) {
+                adminContent.style.display = 'none';
+                toggleBtn.textContent = 'Показать';
+            } else {
+                adminContent.style.display = 'block';
+                toggleBtn.textContent = 'Скрыть';
+            }
+        });
+
+        // Setup photo update button
+        const updatePhotosBtn = document.getElementById('updatePhotos');
+        if (updatePhotosBtn) {
+            updatePhotosBtn.addEventListener('click', updateAllPhotos);
+        }
+
+        // Setup content update button
+        const updateContentBtn = document.getElementById('updateContent');
+        if (updateContentBtn) {
+            updateContentBtn.addEventListener('click', updateAllContent);
+        }
+
+        // Setup file inputs
+        for (let i = 1; i <= 4; i++) {
+            const fileInput = document.getElementById(`file${i}`);
+            if (fileInput) {
+                fileInput.addEventListener('change', function(e) {
+                    handleFileUpload(e, i);
+                });
+            }
+        }
+    }
+
+    function setupInteractions() {
+        // Logo click effect
+        const logo = document.querySelector('.logo-3d');
+        if (logo) {
+            logo.addEventListener('click', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = 'logoGlow 3s ease-in-out infinite alternate, logoFloat 6s ease-in-out infinite';
+                }, 100);
+            });
+        }
+
+        // Track Telegram clicks
+        const telegramBtn = document.getElementById('telegramBtn');
+        if (telegramBtn) {
+            telegramBtn.addEventListener('click', function() {
+                siteStats.telegramClicks++;
+                try {
+                    localStorage.setItem('telegramClicks', siteStats.telegramClicks.toString());
+                } catch (e) {
+                    console.warn('Could not save to localStorage');
+                }
+                updateStatsDisplay();
+                showNotification('Переход в Telegram!', 'success');
+            });
+        }
+
+        // Add parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Interactive photo blocks
+        const photoBlocks = document.querySelectorAll('.photo-block');
+        photoBlocks.forEach(block => {
+            block.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02) rotateY(5deg)';
+            });
+            
+            block.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1) rotateY(0deg)';
+            });
+        });
+    }
+
+    function updateAllPhotos() {
+        let updatedCount = 0;
+        
+        for (let i = 1; i <= 4; i++) {
+            const urlInput = document.getElementById(`photo${i}`);
+            const img = document.getElementById(`img${i}`);
+            
+            if (urlInput && img) {
+                const newUrl = urlInput.value.trim();
+                if (newUrl && newUrl !== img.src) {
+                    img.classList.add('loading');
+                    img.src = newUrl;
+                    
+                    img.onload = function() {
+                        this.classList.remove('loading');
+                        this.style.display = 'block';
+                        this.nextElementSibling.style.display = 'none';
+                    };
+                    
+                    img.onerror = function() {
+                        this.classList.remove('loading');
+                        this.style.display = 'none';
+                        this.nextElementSibling.style.display = 'flex';
+                    };
+                    
+                    updatedCount++;
+                }
+            }
+        }
+        
+        if (updatedCount > 0) {
+            showNotification(`Обновлено ${updatedCount} фотографий!`, 'success');
+        } else {
+            showNotification('Нет изменений для обновления', 'error');
+        }
+    }
+
+    function handleFileUpload(event, photoIndex) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            showNotification('Пожалуйста, выберите файл изображения!', 'error');
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = document.getElementById(`img${photoIndex}`);
+            const urlInput = document.getElementById(`photo${photoIndex}`);
+            
+            if (img && urlInput) {
+                img.src = e.target.result;
+                img.style.display = 'block';
+                img.nextElementSibling.style.display = 'none';
+                urlInput.value = `Файл: ${file.name}`;
+                showNotification(`Фото ${photoIndex} загружено!`, 'success');
+            }
+        };
+        
+        reader.onerror = function() {
+            showNotification('Ошибка при загрузке файла!', 'error');
+        };
+        
+        reader.readAsDataURL(file);
+    }
+
+    function updateAllContent() {
+        let updatedCount = 0;
+        
+        for (let i = 1; i <= 2; i++) {
+            const titleInput = document.getElementById(`editTitle${i}`);
+            const descInput = document.getElementById(`editDesc${i}`);
+            const titleElement = document.getElementById(`title${i}`);
+            const descElement = document.getElementById(`desc${i}`);
+            
+            if (titleInput && descInput && titleElement && descElement) {
+                if (titleInput.value !== titleElement.textContent) {
+                    titleElement.textContent = titleInput.value;
+                    updatedCount++;
+                }
+                
+                if (descInput.value !== descElement.textContent) {
+                    descElement.textContent = descInput.value;
+                    updatedCount++;
+                }
+            }
+        }
+        
+        if (updatedCount > 0) {
+            showNotification(`Обновлено ${updatedCount} элементов контента!`, 'success');
+        } else {
+            showNotification('Нет изменений для сохранения', 'error');
+        }
+    }
+
+    function updateStatsDisplay() {
+        const visitCountEl = document.getElementById('visitCount');
+        const telegramClicksEl = document.getElementById('telegramClicks');
+        
+        if (visitCountEl) {
+            visitCountEl.textContent = siteStats.visitCount;
+        }
+        
+        if (telegramClicksEl) {
+            telegramClicksEl.textContent = siteStats.telegramClicks;
+        }
+    }
+
+    function loadSavedData() {
+        // Load admin form data if exists
+        for (let i = 1; i <= 4; i++) {
+            const urlInput = document.getElementById(`photo${i}`);
+            if (urlInput) {
+                try {
+                    const saved = localStorage.getItem(`photo${i}Url`);
+                    if (saved) {
+                        urlInput.value = saved;
+                    }
+                } catch (e) {
+                    console.warn('Could not load saved data');
+                }
+            }
+        }
+    }
+
+    function showNotification(message, type = 'success') {
+        // Remove existing notifications
+        const existing = document.querySelectorAll('.notification');
+        existing.forEach(n => n.remove());
+        
+        // Create notification
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+        
+        document.body.appendChild(notification);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+            notification.style.animation = 'slideOutUp 0.5s ease forwards';
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 500);
+        }, 3000);
+    }
+
+    // Test function for debugging
+    function testAdmin() {
+        console.log('Admin panel test:');
+        console.log('Toggle button:', document.getElementById('toggleAdmin'));
+        console.log('Admin content:', document.getElementById('adminContent'));
+        console.log('Update photos button:', document.getElementById('updatePhotos'));
+        console.log('Stats:', siteStats);
+    }
+
+    // Make test function available globally
+    window.testAdmin = testAdmin;
+</script>
+```
+
+</body>
+</html>
